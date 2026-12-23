@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background: #f5f6fc;
+    --color-surface: #ffffff;
+    --color-border: #d8dbea;
+    --color-accent: #6338c9;
+}
+
+body {
+    color-scheme: light;
+    color: #201d37;
+    font-family: system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@layer components {
+    .panel {
+        @apply rounded-2xl border border-border bg-surface;
+    }
+
+    .btn-primary, .btn-secondary, .settings-button {
+        @apply flex items-center justify-center gap-2 rounded-xl transition;
+    }
+
+    .btn-primary {
+        @apply bg-violet-700 px-5 py-3 font-semibold text-white hover:bg-violet-800;
+    }
+
+    .btn-secondary, .settings-button {
+        @apply border border-border text-sm;
+    }
+
+    .btn-secondary {
+        @apply px-3 py-2 enabled:hover:bg-violet-50 disabled:opacity-65;
+    }
+
+    .settings-button {
+        @apply bg-surface p-3 font-semibold shadow-sm hover:border-accent hover:text-accent;
+    }
+
+    .icon-button {
+        @apply rounded-lg p-2 text-slate-600 transition hover:bg-violet-50 hover:text-accent;
+    }
+
+    .move-button {
+        @apply flex min-h-28 min-w-0 flex-col items-center justify-center gap-2
+               rounded-2xl border-2 px-1 py-5 shadow-sm sm:px-4
+               transition-transform enabled:hover:-translate-y-1 enabled:active:scale-95;
+    }
+
+    .move-button[data-selected="true"] {
+        @apply ring-2 ring-violet-400;
+    }
+
+    .move-button:disabled:not([data-selected="true"]) {
+        @apply opacity-65;
+    }
+
+    .settings-dialog {
+        @apply m-auto max-h-[90dvh] w-[92%] max-w-lg text-slate-900 shadow-2xl
+               backdrop:bg-slate-900/30 backdrop:backdrop-blur-sm;
+    }
+
+    .move-editor {
+        @apply flex items-center gap-1 rounded-xl border border-border bg-background p-3 sm:gap-3;
+    }
+
+    .move-input {
+        @apply min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2
+               text-slate-900 outline-none focus:border-accent;
+    }
+}
